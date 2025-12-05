@@ -1,0 +1,23 @@
+
+```mermaid
+flowchart TD
+ FromMsg]
+  B --> C{isXOrder?}
+  C -- Yes --> Z[End]
+  C -- No --> D{isFree?}
+  D -- Yes --> Z
+  D -- No --> E[Pricing Main Program<br/>Price()<br/>setFeeCtrList<br/>hasBeenPriced]
+  E --> F[Calculation Logic]
+  F --> F1[getdays]
+  F --> F2[extraCheckForRefund]
+  F --> F3[Violation & Discount]
+  F3 --> G1[getOF63]
+  F3 --> G2[getOFH4]
+  F3 --> G3[getOFP8]
+  F3 --> G4[getOF3D]
+  F3 --> G5[getOF78]
+  F3 --> G6[getOF3H]
+  F3 --> G7[getOF6R]
+  F --> H[ReCharge]
+  F --> I[Renewal]
+  F --> J[Result Processing<br/>chargeApplyItemList<br/>priceOF11<br/>mdPayStyle<br/>packageReturnData]
